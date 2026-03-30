@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-stone-50 text-stone-800 antialiased;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  /* Consistent card surface — use in JSX as className="card" */
+  .card {
+    @apply rounded-2xl border border-stone-200 bg-white shadow-sm;
+  }
+  .dark .card {
+    @apply border-gray-700 bg-gray-900;
+  }
+}
+
+/* ── Flashcard 3D flip ─────────────────────────────────────────────────────── */
+.flashcard-scene {
+  perspective: 1200px;
+}
+
+.flashcard-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.45, 0, 0.15, 1);
+  will-change: transform;
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* ── Swipe exit animations ─────────────────────────────────────────────────── */
+@keyframes swipe-right {
+  to { transform: translateX(120%) rotate(15deg); opacity: 0; }
+}
+@keyframes swipe-left {
+  to { transform: translateX(-120%) rotate(-15deg); opacity: 0; }
+}
+
+.exit-right { animation: swipe-right 0.35s ease-in forwards; }
+.exit-left  { animation: swipe-left  0.35s ease-in forwards; }
+
+/* ── Correct-answer pulse ──────────────────────────────────────────────────── */
+@keyframes correct-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
+  50%  { box-shadow: 0 0 0 14px rgba(99, 102, 241, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+}
+.correct-pulse {
+  animation: correct-pulse 0.55s ease-out;
+}
+
+/* ── Seigaiha (wave pattern) for the greeting card ────────────────────────── */
+.seigaiha-bg {
+  background-image: radial-gradient(circle at 100% 150%, transparent 40%, rgba(255,255,255,0.06) 40.5%),
+    radial-gradient(circle at 0% 150%, transparent 40%, rgba(255,255,255,0.06) 40.5%),
+    radial-gradient(circle at 50% 100%, transparent 30%, rgba(255,255,255,0.04) 30.5%);
+  background-size: 40px 20px;
+}

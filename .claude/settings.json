@@ -1,0 +1,25 @@
+{
+    "permissions": {
+      "defaultMode": "acceptEdits",
+      "allow": [
+        "Bash(npm *)",
+        "Bash(npx *)",
+        "Bash(node *)",
+        "Bash(git *)",
+        "Bash(mkdir *)",
+        "Bash(ls *)",
+        "Bash(cat *)",
+        "Bash(cp *)",
+        "Bash(mv *)",
+        "Bash(echo *)",
+        "Bash(grep *)",
+        "Bash(find *)",
+        "Bash(touch *)",
+        "Bash(cd *)"
+      ],
+      "deny": [
+        "Bash(rm -rf *)",
+        "Bash(* --force)"
+      ]
+    }
+  }
